@@ -1,9 +1,75 @@
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Bio</title>
+    <style>
+        :root {
+            --bg: #f7f7f9;
+            --card: #ffffff;
+            --text: #222;
+            --muted: #555;
+            --accent: #2563eb;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #121417;
+                --card: #1c1f24;
+                --text: #eee;
+                --muted: #aaa;
+                --accent: #60a5fa;
+            }
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.6;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        header {
+            text-align: center;
+            padding: 2rem 1rem 1rem;
+        }
+
+        main {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 0 1rem 3rem;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        section {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        .bio { text-align: center; }
+
+        .bio img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .bio p { color: var(--muted); text-align: left; }
+
+        ul { list-style: none; padding: 0; margin: 0; }
+        li { padding: 0.35rem 0; }
+
+        a { color: var(--accent); }
+    </style>
 </head>
 
 <body>
@@ -11,28 +77,29 @@
         <h1>Student Bio</h1>
     </header>
 
-    <div>
+    <main>
+        <section class="bio">
+            <!-- TODO: replace with your name -->
+            <h2>Your Name</h2>
+
+            <!-- TODO: replace with a photo of yourself, e.g. src="images/me.jpg" -->
+            <img src="https://placehold.co/200x200?text=Photo" alt="Photo of Your Name">
+
+            <!-- TODO: replace with a short paragraph or two about yourself -->
+            <p>Write a short paragraph or two about yourself, or use placeholder text from
+                <a href="https://www.lipsum.com/">www.lipsum.com</a>.</p>
+        </section>
 
         <section>
-    
-          <h2>Your Name</h2>
-    
-          <img src="https://placehold.it/200x200" alt="Your Name">
-    
-          <p>Write a short paragraph or two about yourself, or use placeholder text from <a href="http://www.lipsum.com/">www.lipsum.com</a></p>
+            <h2>Contact Info</h2>
+            <ul>
+                <!-- TODO: put your email in both places below -->
+                <li><strong>Email:</strong> <a href="mailto:someplace@gmail.com">someplace@gmail.com</a></li>
+                <li><strong>GitHub:</strong> <a href="https://github.com/dodomiyake">dodomiyake</a></li>
+                <li><strong>Portfolio:</strong> coming soon</li>
+            </ul>
         </section>
-    
-        <section>
-          <h2>Contact Info</h2>
-          <ul>
-            <li><strong>Email:</strong> <a href="#">someplace@gmail.com</a></li>
-            <li><strong>Github:</strong> <a href="#">sampleName</a></li>
-            <li><strong>Portfolio:</strong> <a href="#">coming soon</a></li>
-          </ul>
-        </section>
-      </div>
-
-    
+    </main>
 </body>
 
 </html>
