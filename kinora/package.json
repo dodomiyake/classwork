@@ -1,0 +1,15 @@
+{
+  "name": "kinora",
+  "version": "0.1.0",
+  "description": "Turn images and ideas into short videos with cinematic camera presets.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

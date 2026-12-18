@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinora — images & ideas into video</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">◐</span> Kinora</div>
+    <div id="status" class="status"></div>
+  </header>
+
+  <main class="layout">
+    <!-- Create panel -->
+    <section class="panel create">
+      <h2>Create</h2>
+
+      <label class="field-label">Start image <span class="muted">(optional)</span></label>
+      <div id="dropzone" class="dropzone" tabindex="0">
+        <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+        <div id="dzEmpty" class="dz-empty">
+          <div class="dz-icon">⬆</div>
+          <div>Drop an image, paste, or <u>browse</u></div>
+          <div class="muted small">Leave empty to make a video from your idea alone</div>
+        </div>
+        <img id="preview" alt="" hidden />
+        <button id="clearImage" class="icon-btn clear" title="Remove image" hidden>✕</button>
+      </div>
+
+      <div class="field-row">
+        <label class="field-label" for="prompt">Your idea</label>
+        <button id="enhance" class="ghost small-btn" title="Rewrite as a cinematic shot description">✨ Enhance</button>
+      </div>
+      <textarea id="prompt" rows="4" placeholder="A lighthouse keeper watches a storm roll in at dusk…"></textarea>
+
+      <label class="field-label">Camera motion</label>
+      <div id="presets" class="preset-grid"></div>
+
+      <label class="field-label">Style</label>
+      <div id="styles" class="chips"></div>
+
+      <label class="field-label" for="model">Model</label>
+      <select id="model"></select>
+      <div id="modelHint" class="muted small hint"></div>
+
+      <div class="grid-3">
+        <div>
+          <label class="field-label" for="duration">Length</label>
+          <select id="duration"></select>
+        </div>
+        <div>
+          <label class="field-label" for="aspect">Aspect</label>
+          <select id="aspect"></select>
+        </div>
+        <div>
+          <label class="field-label" for="resolution">Quality</label>
+          <select id="resolution"></select>
+        </div>
+      </div>
+
+      <label id="audioRow" class="toggle" hidden>
+        <input id="audio" type="checkbox" /> Generate sound
+      </label>
+
+      <button id="generate" class="primary">Generate video</button>
+      <div id="estimate" class="muted small center"></div>
+      <div id="error" class="error" hidden></div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="panel gallery-panel">
+      <div class="gallery-head">
+        <h2>Your videos</h2>
+        <span id="count" class="muted small"></span>
+      </div>
+      <div id="gallery" class="gallery"></div>
+      <div id="emptyGallery" class="empty" hidden>
+        <div class="empty-art">🎞️</div>
+        <p>Your generations will appear here.</p>
+        <p class="muted small">Tip: try an image with <b>Dolly In</b> on the free local engine first.</p>
+      </div>
+    </section>
+  </main>
+
+  <template id="cardTpl">
+    <article class="card">
+      <div class="media">
+        <div class="progress"><div class="spinner"></div><span class="progress-text"></span></div>
+      </div>
+      <div class="meta">
+        <p class="card-prompt"></p>
+        <div class="tags"></div>
+        <div class="actions">
+          <button class="ghost small-btn reuse">↺ Reuse</button>
+          <a class="ghost small-btn download" download hidden>⬇ Download</a>
+          <button class="icon-btn delete" title="Delete">🗑</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
