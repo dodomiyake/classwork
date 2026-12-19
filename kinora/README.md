@@ -53,6 +53,11 @@ AI video generation is asynchronous:
 | `POST /api/generate` | `{ prompt, image?, presetId, styleId, model, duration, aspect, resolution?, audio? }` |
 | `GET /api/jobs`, `GET/DELETE /api/jobs/:id` | Gallery |
 
+## Troubleshooting
+
+- **`402 … exceeds your available credits`:** your OpenRouter account needs credits; add them at https://openrouter.ai/settings/credits. A key's spending *limit* is separate from the account *balance*: a key can show a $100 limit while the account holds $0. Video models need prepaid credits, and OpenRouter holds each job's estimated maximum cost until the job finishes.
+- **Model rejects a duration/aspect:** Kinora snaps to the nearest supported value, but providers change their rules. Try another model or setting.
+
 ## Ideas for next steps
 
 - Last-frame support (morph between two images); many models accept `last_frame`.
